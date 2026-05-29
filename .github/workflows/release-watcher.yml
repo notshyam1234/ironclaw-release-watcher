@@ -1,0 +1,16 @@
+name: IronClaw Release Watcher
+
+on:
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check IronClaw latest release
+        run: |
+          echo "Checking releases..."
+          curl -s https://api.github.com/repos/nearai/ironclaw/releases/latest
